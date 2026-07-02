@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nathan Aulia Diesmara Putera</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --primary: #3b82f6;
+  --primary-dim: #3b82f622;
+  --primary-mid: #3b82f644;
+  --secondary: #f59e0b;
+  --secondary-dim: #f59e0b22;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #0b1220;
+  color: #fff;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0b1220; }
+::-webkit-scrollbar-thumb { background: var(--primary-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  background: #0b1220dd;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ffffff0a;
+}
+nav ul {
+  display: flex; justify-content: center; gap: 2rem;
+  list-style: none; padding: 1rem;
+  flex-wrap: wrap;
+}
+nav a {
+  color: #ffffffaa; text-decoration: none; font-size: 0.875rem;
+  letter-spacing: 0.5px; transition: color 0.3s; text-transform: uppercase;
+}
+nav a:hover { color: var(--primary); }
+
+/* Sections */
+section { padding: 6rem 1.5rem; max-width: 900px; margin: 0 auto; }
+
+/* Hero */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  position: relative; overflow: hidden;
+  padding-top: 5rem;
+}
+#hero::before {
+  content: ''; position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--primary-dim) 0%, transparent 70%);
+  top: -100px; right: -150px; pointer-events: none;
+}
+#hero::after {
+  content: ''; position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--secondary-dim) 0%, transparent 70%);
+  bottom: -100px; left: -100px; pointer-events: none;
+}
+.avatar {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #0b1220);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; margin-bottom: 1.5rem; position: relative;
+  box-shadow: 0 0 40px var(--primary-mid);
+  border: 3px solid var(--primary-mid);
+}
+.avatar span { filter: drop-shadow(0 2px 4px #00000055); }
+#hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
+  letter-spacing: -0.5px; margin-bottom: 0.5rem;
+}
+#hero h1 .first-name { color: var(--secondary); }
+#hero h1 .last-name { color: var(--primary); }
+#hero .tagline {
+  color: #ffffffaa; font-size: clamp(1rem, 2vw, 1.2rem);
+  max-width: 500px; position: relative; z-index: 1;
+}
+
+/* Section headers */
+h2 {
+  font-size: 1.75rem; font-weight: 700; margin-bottom: 2.5rem;
+  text-align: center; position: relative;
+}
+h2::after {
+  content: ''; display: block; width: 50px; height: 3px;
+  background: var(--primary); margin: 0.75rem auto 0; border-radius: 2px;
+}
+
+/* About */
+#about p {
+  color: #ffffffcc; text-align: center;
+  max-width: 600px; margin: 0 auto 1.5rem; font-size: 1.05rem;
+}
+
+/* Skills */
+.skills-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+}
+.badge {
+  background: var(--primary-dim); color: var(--primary); padding: 0.6rem 1.4rem;
+  border-radius: 100px; font-size: 0.9rem; font-weight: 500;
+  border: 1px solid var(--primary-mid); transition: all 0.3s;
+}
+.badge:hover { background: var(--primary-mid); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 15px var(--primary-dim); }
+
+/* Projects */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.card {
+  background: #ffffff08; border: 1px solid #ffffff0f;
+  border-radius: 16px; padding: 1.75rem; transition: all 0.4s;
+}
+.card:hover { background: #ffffff0f; border-color: var(--primary-mid); transform: translateY(-4px); box-shadow: 0 8px 30px var(--primary-dim); }
+.card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.card h3 span { color: var(--primary); }
+.card p { color: #ffffffaa; font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6; }
+.card a {
+  color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.3s;
+}
+.card a::after { content: '→'; font-size: 1.1rem; }
+.card a:hover { gap: 0.7rem; }
+
+/* Contact */
+#contact .links {
+  display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: #ffffffaa; text-decoration: none; padding: 0.65rem 1.25rem;
+  border-radius: 100px; border: 1px solid #ffffff15; transition: all 0.3s;
+  font-size: 0.9rem;
+}
+.contact-item:hover {
+  color: var(--secondary); border-color: var(--secondary-dim); background: var(--secondary-dim);
+  transform: translateY(-2px);
+}
+.contact-item .icon { font-size: 1.2rem; }
+
+/* Footer */
+footer {
+  text-align: center; padding: 2rem 1.5rem;
+  border-top: 1px solid #ffffff0a; color: #ffffff66; font-size: 0.85rem;
+}
+
+/* Animations */
+.fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 600px) {
+  section { padding: 4rem 1.25rem; }
+  nav ul { gap: 1rem; }
+  nav a { font-size: 0.75rem; }
+  #hero h1 { font-size: 1.75rem; }
+  .avatar { width: 110px; height: 110px; font-size: 2.4rem; }
+  .project-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="avatar"><span>👤</span></div>
+  <h1><span class="first-name">Nathan</span> <span class="last-name">Aulia Diesmara</span> Putera</h1>
+  <p class="tagline">Gamer game konsol, Pecinta Americano &amp; Matcha</p>
+</section>
+
+<section id="about" class="fade-up">
+  <h2>About</h2>
+  <p>Manusia sederhana pecinta kopi pahit dengan moto hidup di atas kasur di bawah selimut. Seorang semi-nocturnal yang merasa paling produktif saat dunia mulai sepi. Antara segelas Americano dan satu sesi game adalah keseimbangan sempurna.</p>
+</section>
+
+<section id="skills" class="fade-up">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <span class="badge">Good at Public Speaking</span>
+    <span class="badge">Fluent in English</span>
+    <span class="badge">Problem Solving</span>
+    <span class="badge">Semi Nocturnal</span>
+  </div>
+</section>
+
+<section id="projects" class="fade-up">
+  <h2>Projects</h2>
+  <div class="project-grid">
+    <div class="card">
+      <h3><span>Nocturnath</span></h3>
+      <p>Channel Youtube pribadi untuk streaming dengan sesi gaming, ngobrol sampai larut malam, dan lain sebagainya.</p>
+      <a href="https://Donkerblou.com/Nocturnath" target="_blank">Visit</a>
+    </div>
+    <div class="card">
+      <h3><span>Discord Channel</span></h3>
+      <p>Channel discord untuk mempermudah pengelolaan channel youtube Nocturnath.</p>
+      <a href="https://discord.com/nocturnath" target="_blank">Visit</a>
+    </div>
+    <div class="card">
+      <h3><span>Tiktok Channel</span></h3>
+      <p>Untuk membantu memperluas penyebaran konten dari Nocturnath Youtube Channel.</p>
+      <a href="https://tiktok.com/@Nocturnath" target="_blank">Visit</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="fade-up">
+  <h2>Contact</h2>
+  <div class="links">
+    <a class="contact-item" href="https://instagram.com/nathano13_" target="_blank"><span class="icon">📸</span> Instagram</a>
+    <a class="contact-item" href="mailto:nagthanpintartoday@gmail.com"><span class="icon">✉️</span> Email</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Nathan Aulia Diesmara Putera
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+
+</body>
+</html>
